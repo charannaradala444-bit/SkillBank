@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="shell(pageTitle,page,content)">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle + ' · SkillBank'}">SkillBank</title>
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="workspace">
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" th:href="@{/}"><span class="brand-icon">S</span><span>skill<span class="brand-light">bank</span><small>KNOWLEDGE IN EXCHANGE</small></span></a>
+        <div class="campus-block"><span class="campus-icon">SB</span><div><strong>Campus community</strong><small th:text="${current.role == 'ADMIN' ? 'Administration' : 'Student workspace'}"></small></div></div>
+        <nav class="nav flex-column">
+            <span class="nav-caption">WORKSPACE</span>
+            <th:block th:if="${current.role == 'STUDENT'}">
+                <a th:href="@{/dashboard}" th:classappend="${page == 'dashboard'} ? 'active' : ''"><span class="nav-symbol">▦</span> Overview</a>
+                <a th:href="@{/discover}" th:classappend="${page == 'discover'} ? 'active' : ''"><span class="nav-symbol">⌕</span> Discover skills</a>
+                <a th:href="@{/teaching}" th:classappend="${page == 'teaching'} ? 'active' : ''"><span class="nav-symbol">▤</span> My teaching</a>
+                <a th:href="@{/sessions}" th:classappend="${page == 'sessions'} ? 'active' : ''"><span class="nav-symbol">▣</span> My sessions</a>
+                <a th:href="@{/wallet}" th:classappend="${page == 'wallet'} ? 'active' : ''"><span class="nav-symbol">◈</span> Credit wallet</a>
+                <a th:href="@{/leaderboard}" th:classappend="${page == 'leaderboard'} ? 'active' : ''"><span class="nav-symbol">★</span> Leaderboard</a>
+            </th:block>
+            <a th:if="${current.role == 'ADMIN'}" th:href="@{/admin}" th:classappend="${page == 'admin'} ? 'active' : ''"><span class="nav-symbol">▦</span> Admin overview</a>
+            <a th:href="@{/notifications}" th:classappend="${page == 'notifications'} ? 'active' : ''"><span class="nav-symbol">◉</span> Notifications <span th:if="${unread > 0}" class="unread" th:text="${unread}"></span></a>
+            <a th:href="@{/profile}" th:classappend="${page == 'profile'} ? 'active' : ''"><span class="nav-symbol">◉</span> My profile</a>
+        </nav>
+        <div class="side-wallet mt-auto" th:if="${current.role == 'STUDENT'}"><small>YOUR TIME WALLET</small><strong th:text="${current.balance}">60</strong><span>time credits</span><a th:href="@{/wallet}">View wallet →</a></div>
+        <div class="sidebar-user"><span class="avatar" th:text="${#strings.substring(current.name,0,1)}">C</span><div class="flex-grow-1 text-truncate"><strong th:text="${current.name}"></strong><small th:text="${current.department}"></small></div>
+            <form th:action="@{/logout}" method="post"><button class="btn btn-sm btn-logout" title="Sign out" aria-label="Sign out">↪</button></form>
+        </div>
+    </aside>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <main class="workspace-main">
+        <header class="topbar"><div class="d-flex align-items-center gap-2"><button class="btn btn-light d-lg-none" id="menuToggle" type="button" aria-label="Open navigation">☰</button><span class="breadcrumb-label">Workspace / <strong th:text="${pageTitle}"></strong></span></div><div class="d-flex gap-3 align-items-center"><a class="top-link" th:href="@{/notifications}" aria-label="Notifications">Notifications <span th:if="${unread>0}" class="badge bg-success" th:text="${unread}"></span></a><a class="top-link d-flex align-items-center gap-2" th:href="@{/profile}"><span class="avatar" th:text="${#strings.substring(current.name,0,1)}"></span><span class="d-none d-sm-inline" th:text="${current.name}"></span></a></div></header>
+        <div class="container-fluid content">
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert"><span th:text="${success}"></span><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert"><span th:text="${error}"></span><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+            <div th:replace="${content}"></div>
+        </div>
+        <footer>SkillBank · Teach what you know. Learn what you don't.</footer>
+    </main>
+</div>
+<script th:src="@{/vendor/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/app.js}"></script>
+</body></html>

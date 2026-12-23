@@ -1,0 +1,13 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><body>
+<article class="skill-card" th:fragment="skillCard(card)" th:with="s=${card.skill}">
+    <div class="d-flex justify-content-between align-items-center mb-3"><span class="skill-icon" th:classappend="${#strings.toLowerCase(s.category)}" th:text="${#strings.substring(s.category,0,1)}">P</span><span class="pill" th:text="${s.level}"></span></div>
+    <div class="small text-success fw-semibold mb-1" th:text="${s.category}"></div><h3 th:text="${s.title}"></h3><p class="skill-desc" th:text="${s.description}"></p>
+    <div class="teacher d-flex align-items-center gap-2"><span class="avatar" th:text="${#strings.substring(s.teacher.name,0,1)}"></span><div class="flex-grow-1"><strong th:text="${s.teacher.name}"></strong><small th:text="${s.teacher.department}"></small></div><a class="rating" th:href="@{/reviews/{id}(id=${s.teacher.id})}">★ <span th:text="${card.rating}"></span></a></div>
+    <div class="skill-footer"><small>1 credit / min</small><a class="btn btn-soft btn-sm" th:href="@{/book/{id}(id=${s.id})}">Book session ↗</a></div>
+</article>
+<div class="session-row" th:fragment="sessionRow(b)">
+    <div class="session-icon">▣</div><div class="flex-grow-1 min-w-0"><h5 th:text="${b.skill.title}"></h5><p th:text="${b.learner.name + ' → ' + b.teacher.name}"></p><small th:text="${#temporals.format(b.startTime,'dd MMM yyyy, hh:mm a') + ' · ' + b.duration + ' min'}"></small></div>
+    <span class="status" th:classappend="${#strings.toLowerCase(b.status)}" th:text="${b.status}"></span>
+    <a class="btn btn-outline-secondary btn-sm" th:href="@{/sessions/{id}(id=${b.id})}">View</a>
+</div>
+</body></html>

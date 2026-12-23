@@ -1,0 +1,6 @@
+<!doctype html><html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell('Discover skills','discover',~{::content})}"><body><section th:fragment="content">
+<div class="page-heading"><div><h1>Discover skills</h1><p>Find something new to learn from your peers.</p></div></div>
+<form class="panel search-panel" method="get" th:action="@{/discover}"><div class="row g-2"><div class="col-md"><label for="q" class="form-label">Search skills or teachers</label><input id="q" class="form-control" name="q" th:value="${q}" placeholder="e.g. Figma, Python, Maya"></div><div class="col-md-4"><label for="category" class="form-label">Category</label><select id="category" class="form-select" name="category"><option value="">All categories</option><option th:each="c : ${categories}" th:value="${c}" th:text="${c}" th:selected="${c == category}"></option></select></div><div class="col-md-auto d-flex align-items-end"><button class="btn btn-success">Search</button></div></div></form>
+<div class="section-head"><h2 th:text="${cards.size() + ' skills available'}"></h2></div>
+<div class="row g-3" th:unless="${cards.isEmpty()}"><div class="col-md-6 col-xl-4" th:each="card : ${cards}"><div th:replace="~{components :: skillCard(${card})}"></div></div></div><div class="empty" th:if="${cards.isEmpty()}">No matching skills. Try another search.</div>
+</section></body></html>

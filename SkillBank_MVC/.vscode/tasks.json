@@ -1,0 +1,7 @@
+{
+  "version":"2.0.0",
+  "tasks":[
+    {"label":"SkillBank: Start packaged application","type":"shell","command":"cmd.exe","args":["/d","/c","Start-SkillBank.cmd"],"options":{"cwd":"${workspaceFolder}"},"problemMatcher":[],"presentation":{"reveal":"always","panel":"dedicated"}},
+    {"label":"SkillBank: Start Antigravity H2 launcher","type":"shell","command":"cmd.exe","args":["/d","/c","..\\Run-SkillBank\\Open-SkillBank.cmd"],"options":{"cwd":"${workspaceFolder}"},"problemMatcher":[],"isBackground":true,"presentation":{"reveal":"always","panel":"dedicated"}}
+  ]
+}

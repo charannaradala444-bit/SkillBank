@@ -1,0 +1,15 @@
+<!doctype html><html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell('Overview','dashboard',~{::content})}"><body><section th:fragment="content">
+<div class="page-heading"><div><div class="eyebrow">LEARNING WORKSPACE</div><h1>Hello, <span th:text="${#strings.arraySplit(current.name,' ')[0]}"></span> <span class="accent">✦</span></h1><p>Here's what's happening in your learning journey.</p></div><a class="btn btn-success" th:href="@{/teaching/new}">＋ Share a skill</a></div>
+<div class="hero"><div class="hero-content"><div class="eyebrow text-light">THE KNOWLEDGE EXCHANGE</div><h2>Your next skill is<br>one session away.</h2><p>Learn from your peers without spending a rupee. Every minute you teach earns a minute to learn.</p><a th:href="@{/discover}" class="btn btn-hero">Explore skills →</a></div><div class="hero-art"><div class="circle-orb"></div><div class="exchange-card first"><small>TEACH</small><strong>60 min</strong><span>+60</span></div><div class="exchange-card second"><small>LEARN</small><strong>60 min</strong><span>−60</span></div><div class="coin">⏱</div></div></div>
+<div class="row g-3 my-3">
+    <div class="col-6 col-xl-3"><div class="metric"><span>Available credits</span><strong th:text="${current.balance}"></strong><small>Minutes you can learn</small></div></div>
+    <div class="col-6 col-xl-3"><div class="metric"><span>Upcoming &amp; active</span><strong th:text="${activeCount}"></strong><small>Requests and bookings</small></div></div>
+    <div class="col-6 col-xl-3"><div class="metric"><span>Completed sessions</span><strong th:text="${completedCount}"></strong><small>Learning and teaching</small></div></div>
+    <div class="col-6 col-xl-3"><div class="metric"><span>Credits earned</span><strong th:text="${earned}"></strong><small>From sharing your skills</small></div></div>
+</div>
+<div class="section-head"><div><h2>Explore something new</h2><p>Skill recommendations from your campus peers</p></div><a th:href="@{/discover}">View all →</a></div>
+<div class="row g-3" th:if="${!recommended.isEmpty()}"><div class="col-md-6 col-xl-4" th:each="card : ${recommended}"><div th:replace="~{components :: skillCard(${card})}"></div></div></div>
+<div class="empty" th:if="${recommended.isEmpty()}">No available skills yet.</div>
+<div class="section-head"><h2>Recent sessions</h2><a th:href="@{/sessions}">All sessions →</a></div>
+<div th:if="${recent.isEmpty()}" class="empty">No sessions yet. Discover a skill to start learning.</div><div class="panel" th:unless="${recent.isEmpty()}"><div th:each="b : ${recent}" th:insert="~{components :: sessionRow(${b})}"></div></div>
+</section></body></html>

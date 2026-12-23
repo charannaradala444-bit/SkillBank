@@ -1,0 +1,5 @@
+<!doctype html><html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell('My sessions','sessions',~{::content})}"><body><section th:fragment="content">
+<div class="page-heading"><div><h1>My sessions</h1><p>Accept requests, track learning and confirm session completion.</p></div><a class="btn btn-success" th:href="@{/discover}">Book a session</a></div>
+<div class="filter-bar"><a th:each="f : ${ {'All','Learning','Teaching','Pending','Accepted','Completed','Disputed'} }" th:href="@{/sessions(filter=${f})}" class="filter-chip" th:classappend="${f == filter} ? 'selected' : ''" th:text="${f}"></a></div>
+<div class="panel" th:unless="${sessions.isEmpty()}"><div th:each="b : ${sessions}" th:insert="~{components :: sessionRow(${b})}"></div></div><div class="empty" th:if="${sessions.isEmpty()}">No sessions match this filter.</div>
+</section></body></html>
